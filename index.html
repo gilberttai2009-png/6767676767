@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的互動網站</title>
+    <!-- 修正後的 Supabase SDK 引入連結 -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        input, textarea {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .post-card {
+            border: 1px solid #ddd;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #auth-section {
+            padding: 20px;
+            background: #f4f4f4;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        #upload-section {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 登入與註冊區 -->
+    <div id="auth-section">
+        <h3>帳號登入 / 註冊</h3>
+        <input type="email" id="authEmail" placeholder="電子信箱">
+        <input type="password" id="authPassword" placeholder="密碼">
+        <button onclick="handleSignUp()">註冊</button>
+        <button onclick="handleLogin()">登入</button>
+        <button onclick="handleLogout()" id="logoutBtn" style="display:none;">登出</button>
+        <p id="userStatus">目前狀態：檢查中...</p>
+    </div>
+
+    <!-- 2. 發文區 (建議登入後才操作) -->
+    <div id="upload-section">
+        <h3>新增貼文</h3>
+        <textarea id="textContent" placeholder="想說什麼？" rows="3"></textarea>
+        <input type="file" id="imageInput" accept="image/*">
+        <button onclick="uploadPost()" style="background-color: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer;">發佈貼文</button>
+    </div>
+
+    <hr>
+
+    <!-- 3. 用來顯示貼文的容器 -->
+    <h3>最新貼文</h3>
+    <div id="posts-container">
+        讀取貼文中...
+    </div>
+
+    <!-- 引入你的邏輯檔案 (script.js) -->
+    <script src="script.js"></script>
+</body>
+</html>
+
